@@ -1,0 +1,95 @@
+:root {
+  --text: #FBF5E4;
+  --text-h: #F5D547;
+  --bg: #0a1810;
+  --border: rgba(245, 213, 71, 0.2);
+  --code-bg: rgba(10, 24, 16, 0.6);
+  --accent: #FF3D8B;
+  --accent-bg: rgba(255, 61, 139, 0.15);
+  --accent-border: rgba(255, 61, 139, 0.5);
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --font-goa: 'Yatra One', cursive, serif;
+  --font-hand: 'Caveat', cursive;
+  --font-mono: 'Space Grotesk', monospace;
+
+  font-family: var(--font-sans);
+  letter-spacing: 0.18px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: #0a1810;
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(245, 213, 71, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(255, 61, 139, 0.08) 0%, transparent 40%);
+  background-attachment: fixed;
+  color: #FBF5E4;
+  overflow-x: hidden;
+}
+
+.font-sans {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+.font-display {
+  font-family: 'Outfit', sans-serif !important;
+  letter-spacing: -0.02em;
+}
+
+.font-goa {
+  font-family: 'Yatra One', cursive !important;
+}
+
+.font-hand {
+  font-family: 'Caveat', cursive !important;
+}
+
+.font-mono {
+  font-family: 'Space Grotesk', monospace !important;
+}
+
+/* Goan Glassmorphism */
+.glass-goa {
+  background: rgba(10, 24, 16, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(245, 213, 71, 0.25);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.sunset-glow {
+  box-shadow: 0 0 35px rgba(255, 61, 139, 0.35), 0 0 15px rgba(245, 213, 71, 0.2);
+}
+
+.azulejo-badge {
+  background: linear-gradient(135deg, #0284c7, #1e40af);
+  color: #FBF5E4;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Custom Goa Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a1810;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 213, 71, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF3D8B;
+}
