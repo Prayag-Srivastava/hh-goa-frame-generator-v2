@@ -40,19 +40,18 @@ export function GoaScene({
         </filter>
         <pattern
           id={`tiles-${variant}`}
-          width="100"
-          height="100"
+          width="150"
+          height="150"
           patternUnits="userSpaceOnUse"
         >
-          <rect width="100" height="100" fill="#fbf5e4" opacity=".18" />
-          <path
-            d="M50 8c22 18 22 66 0 84C28 74 28 26 50 8Zm0 0c-22 18-22 66 0 84C72 74 72 26 50 8Z"
-            fill="none"
-            stroke="#2b6cb0"
-            strokeWidth="4"
-            opacity=".55"
+          <image
+            href="/assets/goa_azulejo.png"
+            x="0"
+            y="0"
+            width="150"
+            height="150"
+            opacity="0.35"
           />
-          <circle cx="50" cy="50" r="12" fill="#FF3D8B" opacity=".22" />
         </pattern>
       </defs>
       <rect width="1000" height="1000" fill={`url(#sky-${variant})`} />

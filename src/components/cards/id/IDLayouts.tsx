@@ -35,16 +35,16 @@ const templates: Record<string, Template> = {
     baseWidth: 610,        // ← was implicitly 477, now correct
     photo: { x: 8.1, y: 29.1, w: 38.5, h: 31.1 },
     fields: [
-  { x: 51.8, y: 29.5, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 37.4, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 45, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 53, w: 40.7, h: 7.3 },
-],
+      { x: 51.8, y: 29.5, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 37.4, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 45, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 53, w: 40.7, h: 7.3 },
+    ],
     qr: { x: 41.8, y: 81.7, w: 16.4, h: 10.7 },
     text: "dark",
     qrPad: 4,
     labelFontSize: 12,
-  valueFontSize: 18,
+    valueFontSize: 18,
   },
   "card-clean": {
     src: "/templates/card-clean.png",
@@ -52,16 +52,16 @@ const templates: Record<string, Template> = {
     baseWidth: 477,
     photo: { x: 9.5, y: 28.4, w: 36.1, h: 31.7 },
     fields: [
-  { x: 51.8, y: 29.2, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 37.0, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 44.6, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 52, w: 40.7, h: 7.3 },
-],
+      { x: 51.8, y: 29.2, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 37.0, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 44.6, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 52, w: 40.7, h: 7.3 },
+    ],
     qr: { x: 41.7, y: 79.5, w: 15.9, h: 10.8 },
     text: "dark",
     qrPad: 4,
     labelFontSize: 8,
-  valueFontSize: 13,
+    valueFontSize: 13,
   },
   "card-paper": {
     src: "/templates/card-paper.png",
@@ -69,16 +69,16 @@ const templates: Record<string, Template> = {
     baseWidth: 476,
     photo: { x: 9, y: 28.1, w: 36.6, h: 32.5 },
     fields: [
-  { x: 51.8, y: 29.2, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 37.0, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 44.6, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 52.7, w: 40.7, h: 7.3 },
-],
+      { x: 51.8, y: 29.2, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 37.0, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 44.6, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 52.7, w: 40.7, h: 7.3 },
+    ],
     qr: { x: 41.6, y: 79.2, w: 15.8, h: 10.7 },
     text: "dark",
     qrPad: 4,
     labelFontSize: 8,
-  valueFontSize: 13,
+    valueFontSize: 13,
   },
   "card-night": {
     src: "/templates/card-night.png",
@@ -86,16 +86,16 @@ const templates: Record<string, Template> = {
     baseWidth: 475,
     photo: { x: 8.6, y: 28.3, w: 36.4, h: 31.2 },
     fields: [
-  { x: 51.8, y: 29.1, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 36.5, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 43.8, w: 40.7, h: 7.3 },
-  { x: 51.8, y: 51, w: 40.7, h: 7.3 },
-],
+      { x: 51.8, y: 29.1, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 36.5, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 43.8, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 51, w: 40.7, h: 7.3 },
+    ],
     qr: { x: 41.5, y: 79.5, w: 15.8, h: 10.6 },
     text: "light",
     qrPad: 4,
     labelFontSize: 8,
-  valueFontSize: 13,
+    valueFontSize: 13,
   },
   "card-landscape": {
     src: "/templates/card-landscape.png",
@@ -112,7 +112,7 @@ const templates: Record<string, Template> = {
     text: "light",
     qrPad: 4,
     labelFontSize: 8,
-  valueFontSize: 13,
+    valueFontSize: 13,
   },
 };
 const labels = ["NAME", "TEAM", "ROLE", "GITHUB"];
@@ -230,10 +230,10 @@ export default function IDLayout({
   const scale = cardWidth / baseWidth;
 
   const labelFontSize =
-  (t.labelFontSize ?? (landscape ? 9 : 7)) * scale;
+    (t.labelFontSize ?? (landscape ? 9 : 7)) * scale;
 
   const valueFontSize =
-  (t.valueFontSize ?? (landscape ? 16 : 11)) * scale;
+    (t.valueFontSize ?? (landscape ? 16 : 11)) * scale;
 
   const fieldGap = Math.max(
     2,
@@ -487,9 +487,8 @@ export default function IDLayout({
           key={st.id + i}
           onClick={(e) => e.stopPropagation()}
           onPointerDown={(e) => startDrag(e, i, onStickerMove)}
-          className={`group absolute z-30 select-none ${
-            onStickerMove ? "cursor-grab active:cursor-grabbing" : ""
-          }`}
+          className={`group absolute z-30 select-none ${onStickerMove ? "cursor-grab active:cursor-grabbing" : ""
+            }`}
           style={{
             left: `${st.x}%`,
             top: `${st.y}%`,
@@ -585,7 +584,7 @@ function startDrag(
           98,
           ((ev.clientX - r.left) /
             r.width) *
-            100
+          100
         )
       ),
       Math.max(
@@ -594,7 +593,7 @@ function startDrag(
           98,
           ((ev.clientY - r.top) /
             r.height) *
-            100
+          100
         )
       ),
     );

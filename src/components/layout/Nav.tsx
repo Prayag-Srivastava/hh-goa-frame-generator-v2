@@ -14,7 +14,7 @@ export default function Nav() {
         className="glass rounded-full px-5 py-2 font-display text-xl tracking-wider text-yellow-sun shadow-xl transition hover:scale-105 flex items-center gap-2"
       >
         <span>🌴</span>
-        <span>GOA//FRAME</span>
+        <span className="font-display font-bold text-yellow-sun tracking-wide">HACKER HOUSE GOA</span>
       </Link>
       <div className="hidden rounded-full border border-yellow-sun/20 bg-forest-deep/60 px-5 py-2 text-xs font-semibold text-cream shadow md:flex items-center gap-2">
         <Sparkles size={14} className="text-pink-hot" />

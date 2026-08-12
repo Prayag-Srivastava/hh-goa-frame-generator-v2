@@ -73,8 +73,15 @@ export default function Create() {
 
   return (
     <PageTransition>
-      <div className="min-h-screen bg-[radial-gradient(circle_at_top,#14532d,#064e3b_50%,#022c22)] px-4 pt-24 pb-16">
-        <div className="mx-auto max-w-[1440px]">
+      <div className="relative min-h-screen bg-[radial-gradient(circle_at_top,#0f5a3f,#0a3527_50%,#041d14)] px-4 pt-24 pb-16 overflow-hidden">
+        {/* Generated High-Res Goa Palm Coastal Background Overlay */}
+        <div
+          className="absolute inset-0 h-full w-full bg-cover bg-center opacity-55 pointer-events-none"
+          style={{ backgroundImage: "url('/assets/goa_palm_coastal.png')" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-forest-deep/40 via-forest-deep/70 to-ink/95 pointer-events-none" />
+
+        <div className="relative z-10 mx-auto max-w-[1440px]">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-yellow-sun/20 pb-6">
             <div>
               <p className="font-hand text-4xl text-pink-hot">
@@ -82,11 +89,11 @@ export default function Create() {
                   ? "🌴 pick a template, fill four fields"
                   : "🌴 pick a Goa frame, drop your face"}
               </p>
-              <h1 className="font-display text-5xl text-yellow-sun md:text-6xl">
+              <h1 className="font-display text-5xl text-yellow-sun md:text-6xl font-bold">
                 {isId ? "Builder Card" : "PFP Builder"}
               </h1>
             </div>
-            <div className="flex rounded-full bg-ink/70 p-1.5 border border-yellow-sun/30 shadow-lg">
+            <div className="flex rounded-full bg-ink/70 p-1.5 border border-yellow-sun/30 shadow-lg backdrop-blur">
               <a
                 href="/create?mode=pfp"
                 className={`rounded-full px-5 py-2 text-sm font-bold transition ${!isId ? "bg-yellow-sun text-ink shadow" : "text-cream hover:text-yellow-sun"}`}
