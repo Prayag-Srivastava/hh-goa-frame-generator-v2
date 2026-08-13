@@ -7,17 +7,32 @@ export async function exportNode(
   format: ExportFormat = "png",
   name = "goa-frame",
 ) {
+  // Ensure all image elements inside container are fully loaded
+  const imgs = Array.from(el.querySelectorAll("img"));
+  await Promise.all(
+    imgs.map(
+      (img) =>
+        new Promise((resolve) => {
+          if (img.complete) resolve(true);
+          else {
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(true);
+          }
+        })
+    )
+  );
+
   const canvas = await html2canvas(el, {
     backgroundColor: null,
     scale: 3,
     useCORS: true,
     logging: false,
+    allowTaint: true,
   });
 
-  const targetWidth = 3000;
-  const targetHeight = Math.round(
-    targetWidth * (canvas.height / canvas.width)
-  );
+  const cardRatio = el.offsetHeight / el.offsetWidth;
+  const targetWidth = 2400;
+  const targetHeight = Math.round(targetWidth * cardRatio);
 
   const out = document.createElement("canvas");
   out.width = targetWidth;
@@ -32,7 +47,18 @@ export async function exportNode(
     ctx.fillRect(0, 0, targetWidth, targetHeight);
   }
 
-  ctx.drawImage(canvas, 0, 0, targetWidth, targetHeight);
+  // Draw strictly within the card's exact aspect ratio
+  ctx.drawImage(
+    canvas,
+    0,
+    0,
+    canvas.width,
+    canvas.height,
+    0,
+    0,
+    targetWidth,
+    targetHeight
+  );
 
   const mimeType = isJpeg ? "image/jpeg" : "image/png";
   const ext = isJpeg ? "jpg" : "png";

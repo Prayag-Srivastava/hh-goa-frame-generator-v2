@@ -16,7 +16,23 @@ function blobToDataUrl(blob:Blob){return new Promise<string>((res,rej)=>{const r
 function loadImg(src:string){return new Promise<HTMLImageElement>((res,rej)=>{const img=new Image();img.onload=()=>res(img);img.onerror=rej;img.src=src})}
 
 async function keepLikelyPersonOnly(src:string,face?:FaceBox){
-  const img=await loadImg(src);const w=img.width,h=img.height;const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d')!;ctx.drawImage(img,0,0);
+  const img=await loadImg(src);
+  
+  // Scale down high-res cutout to max 800px to prevent html2canvas layout shifts on export
+  const MAX_DIM = 800;
+  let w = img.width;
+  let h = img.height;
+  if (w > MAX_DIM || h > MAX_DIM) {
+    if (w > h) {
+      h = Math.round((h * MAX_DIM) / w);
+      w = MAX_DIM;
+    } else {
+      w = Math.round((w * MAX_DIM) / h);
+      h = MAX_DIM;
+    }
+  }
+
+  const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d')!;ctx.drawImage(img,0,0,w,h);
   const data=ctx.getImageData(0,0,w,h);const px=data.data;
   // First trim tiny semi-transparent artifacts.
   for(let i=0;i<px.length;i+=4){if(px[i+3]<34)px[i+3]=0}
