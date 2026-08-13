@@ -70,10 +70,25 @@ export async function exportNode(
 }
 
 export async function copyNodeToClipboard(el: HTMLElement): Promise<boolean> {
+  const imgs = Array.from(el.querySelectorAll("img"));
+  await Promise.all(
+    imgs.map(
+      (img) =>
+        new Promise((resolve) => {
+          if (img.complete && img.naturalWidth !== 0) resolve(true);
+          else {
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(true);
+          }
+        })
+    )
+  );
+
   const canvas = await html2canvas(el, {
     backgroundColor: null,
     scale: 2,
     useCORS: true,
+    allowTaint: true,
     logging: false,
   });
 
@@ -98,6 +113,7 @@ export async function getNodeDataUrl(el: HTMLElement): Promise<string> {
     backgroundColor: null,
     scale: 2,
     useCORS: true,
+    allowTaint: true,
     logging: false,
   });
   return canvas.toDataURL("image/png");
@@ -107,10 +123,25 @@ export async function getNodeFile(
   el: HTMLElement,
   filename = "goa-frame.png"
 ): Promise<File | null> {
+  const imgs = Array.from(el.querySelectorAll("img"));
+  await Promise.all(
+    imgs.map(
+      (img) =>
+        new Promise((resolve) => {
+          if (img.complete && img.naturalWidth !== 0) resolve(true);
+          else {
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(true);
+          }
+        })
+    )
+  );
+
   const canvas = await html2canvas(el, {
     backgroundColor: null,
     scale: 2,
     useCORS: true,
+    allowTaint: true,
     logging: false,
   });
   return new Promise((resolve) => {
@@ -122,14 +153,28 @@ export async function getNodeFile(
   });
 }
 
-
 export async function getNodeBlob(
   el: HTMLElement,
 ): Promise<Blob | null> {
+  const imgs = Array.from(el.querySelectorAll("img"));
+  await Promise.all(
+    imgs.map(
+      (img) =>
+        new Promise((resolve) => {
+          if (img.complete && img.naturalWidth !== 0) resolve(true);
+          else {
+            img.onload = () => resolve(true);
+            img.onerror = () => resolve(true);
+          }
+        })
+    )
+  );
+
   const canvas = await html2canvas(el, {
     backgroundColor: null,
     scale: 3,
     useCORS: true,
+    allowTaint: true,
     logging: false,
   });
 

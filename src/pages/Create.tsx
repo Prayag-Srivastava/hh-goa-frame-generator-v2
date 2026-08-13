@@ -114,13 +114,14 @@ const prepareShare = async () => {
   const element =
     document.getElementById("shareable-card") ||
     document.getElementById("pfp-template-card") ||
-    document.getElementById("id-template-card");
+    document.getElementById("id-template-card") ||
+    document.getElementById("goa-export-card");
 
   if (!element) {
     throw new Error("Card element not found");
   }
 
-  const cardToSave = draft.id ? draft : generate({ mode });
+  const cardToSave = generate({ mode });
   saveCard(cardToSave);
   const cardId = cardToSave.id;
 
