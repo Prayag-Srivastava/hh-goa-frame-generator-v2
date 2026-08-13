@@ -6,19 +6,14 @@ export default function handler(req, res) {
   }
 
   const supabaseUrl =
-    process.env.VITE_SUPABASE_URL;
-
-  if (!supabaseUrl) {
-    return res
-      .status(500)
-      .send("Missing VITE_SUPABASE_URL");
-  }
+    process.env.VITE_SUPABASE_URL || "https://apyvgwzlpqkwzrpzamup.supabase.co";
 
   const imageUrl =
     `${supabaseUrl}/storage/v1/object/public/HHGoa/cards/${encodeURIComponent(id)}.png`;
 
-  const siteUrl =
-    "https://hh-goa-frame-generator-v2-omega.vercel.app";
+  const host = (req.headers && req.headers["host"]) || "hh-goa-frame-generator-v2-omega.vercel.app";
+  const protocol = (req.headers && req.headers["x-forwarded-proto"]) || "https";
+  const siteUrl = `${protocol}://${host}`;
 
   const cardUrl =
     `${siteUrl}/card/${encodeURIComponent(id)}`;

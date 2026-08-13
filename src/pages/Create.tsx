@@ -35,7 +35,8 @@ import { archetypes } from "../data/archetypes";
 import { getGoaWeather } from "../lib/weatherApi";
 import { useSounds } from "../hooks/useSounds";
 import type { Mode } from "../types";
-import { supabase } from "../lib/supabase";
+import { supabase, saveCardToSupabase } from "../lib/supabase";
+import { saveCard } from "../lib/cardGenerator";
 import { getNodeFile } from "../lib/exportCard";
 const templateThumb = (id: string) =>
   (
@@ -119,8 +120,9 @@ const prepareShare = async () => {
     throw new Error("Card element not found");
   }
 
-  const cardId =
-    draft.id || `goa-${Date.now()}`;
+  const cardToSave = draft.id ? draft : generate({ mode });
+  saveCard(cardToSave);
+  const cardId = cardToSave.id;
 
   const file = await getNodeFile(
     element,
@@ -152,6 +154,8 @@ const prepareShare = async () => {
   if (!data.publicUrl) {
     throw new Error("Could not get public image URL");
   }
+
+  await saveCardToSupabase(cardToSave, data.publicUrl);
 
   return `${window.location.origin}/api/card/${encodeURIComponent(cardId)}`;
 };

@@ -11,18 +11,17 @@ export default function ShareButtons({
   id,
   onPrepareShare,
 }: ShareButtonsProps) {
-  const tweetText = `Every hacker house needs a passport. So I built one for HH Goa 2026 🏖️
+  const tweetText = `Just claimed my official 1-of-1 Hacker House Goa 2026 builder identity pass! 🌴💳
 
-Upload → Generate → Flex. That's the whole flow.
+Shipping live code on the Goa coast. Get framed for the beach residency! 🌊✨
 
-See yourself in Goa before you're even there 👇
-https://hh-goa-frame-generator-v2-omega.vercel.app/
-
-#FrameInGoa`;
+#FrameInGoa #HackerHouseGoa #HHGoa2026`;
 
   const handleXShare = async () => {
     try {
       toast.loading("Preparing your card graphic...", { id: "x-share" });
+
+      const imageUrl = await onPrepareShare();
 
       const element =
         document.getElementById("shareable-card") ||
@@ -41,7 +40,7 @@ https://hh-goa-frame-generator-v2-omega.vercel.app/
 
       const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
         tweetText
-      )}`;
+      )}&url=${encodeURIComponent(imageUrl)}`;
 
       window.open(tweetUrl, "_blank", "noopener,noreferrer");
     } catch (error) {
