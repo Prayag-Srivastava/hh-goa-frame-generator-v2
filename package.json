@@ -11,8 +11,10 @@
   },
   "dependencies": {
     "@imgly/background-removal": "^1.7.0",
+    "@supabase/supabase-js": "^2.112.3",
     "@tailwindcss/vite": "latest",
     "@vitejs/plugin-react": "latest",
+    "dotenv": "^17.4.2",
     "face-api.js": "latest",
     "framer-motion": "latest",
     "gif.js": "latest",

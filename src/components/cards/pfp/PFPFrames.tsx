@@ -132,7 +132,7 @@ export default function PFPFrame({
 
   return (
     <div
-      id="pfp-template-card"
+      id="shareable-card"
       className="relative overflow-hidden rounded-[2rem] bg-black"
       style={{
         aspectRatio: t.ratio,

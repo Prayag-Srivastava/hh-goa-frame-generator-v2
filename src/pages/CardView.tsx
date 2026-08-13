@@ -7,6 +7,9 @@ import ShareButtons from "../components/export/ShareButtons";
 import { Panel } from "../components/ui/Card";
 import { getCard, makeCard, saveCard } from "../lib/cardGenerator";
 import type { CardData } from "../types";
+import { useCallback } from "react";
+import { getNodeFile } from "../lib/exportCard";
+import { supabase } from "../lib/supabase";
 export default function CardView() {
   const { id } = useParams();
   const [card, setCard] = useState<CardData | null>(null);
@@ -19,6 +22,45 @@ export default function CardView() {
     setCard(c);
     document.title = c.name + " · GOA//FRAME";
   }, [id]);
+  const prepareShare = useCallback(async () => {
+  const element = document.getElementById("pfp-template-card");
+
+  if (!element) {
+    throw new Error("Card element not found");
+  }
+
+  const file = await getNodeFile(
+    element,
+    `${card?.id || "goa-frame"}.png`,
+  );
+
+  if (!file) {
+    throw new Error("Could not generate card image");
+  }
+
+  const filePath = `cards/${card?.id || Date.now()}.png`;
+
+  const { error: uploadError } = await supabase.storage
+    .from("HHGoa")
+    .upload(filePath, file, {
+      contentType: "image/png",
+      upsert: true,
+    });
+
+  if (uploadError) {
+    throw uploadError;
+  }
+
+  const { data } = supabase.storage
+    .from("HHGoa")
+    .getPublicUrl(filePath);
+
+  if (!data.publicUrl) {
+    throw new Error("Could not get public image URL");
+  }
+
+  return data.publicUrl;
+}, [card]);
   if (!card) return null;
   return (
     <PageTransition>
@@ -37,7 +79,10 @@ export default function CardView() {
             </p>
             <p className="mt-2 text-sm">{card.shipping}</p>
             <div className="mt-6">
-              <ShareButtons id={card.id} />
+             <ShareButtons
+  id={card.id}
+  onPrepareShare={prepareShare}
+/>
             </div>
             <div className="mt-6">
               <DownloadPanel name={card.name.replace(/\s+/g, "-")} />

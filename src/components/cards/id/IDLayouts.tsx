@@ -304,7 +304,7 @@ export default function IDLayout({
   return (
     <div
       ref={cardRef}
-      id="id-template-card"
+      id="shareable-card"
       className="relative overflow-hidden rounded-[2rem] bg-ink shadow-[0_35px_100px_rgba(0,0,0,.65)]"
       style={{
         aspectRatio: t.ratio,

@@ -35,7 +35,8 @@ import { archetypes } from "../data/archetypes";
 import { getGoaWeather } from "../lib/weatherApi";
 import { useSounds } from "../hooks/useSounds";
 import type { Mode } from "../types";
-
+import { supabase } from "../lib/supabase";
+import { getNodeFile } from "../lib/exportCard";
 const templateThumb = (id: string) =>
   (
     ({
@@ -108,7 +109,52 @@ export default function Create() {
     setDraft({ mode, variant: isId ? "card-Sunset" : "pfp-natural" });
     getGoaWeather().then((weather) => setDraft({ weather }));
   }, [mode]);
+const prepareShare = async () => {
+  const element =
+    document.getElementById("shareable-card") ||
+    document.getElementById("pfp-template-card") ||
+    document.getElementById("id-template-card");
 
+  if (!element) {
+    throw new Error("Card element not found");
+  }
+
+  const cardId =
+    draft.id || `goa-${Date.now()}`;
+
+  const file = await getNodeFile(
+    element,
+    `${cardId}.png`,
+  );
+
+  if (!file) {
+    throw new Error("Could not generate card image");
+  }
+
+  const filePath = `cards/${cardId}.png`;
+
+  const { error } = await supabase.storage
+    .from("HHGoa")
+    .upload(filePath, file, {
+      contentType: "image/png",
+      upsert: true,
+    });
+
+  if (error) {
+    console.error("Supabase upload error:", error);
+    throw error;
+  }
+
+  const { data } = supabase.storage
+    .from("HHGoa")
+    .getPublicUrl(filePath);
+
+  if (!data.publicUrl) {
+    throw new Error("Could not get public image URL");
+  }
+
+  return `${window.location.origin}/api/card/${encodeURIComponent(cardId)}`;
+};
   const variants = useMemo(() => (isId ? idLayouts : pfpFrames), [isId]);
 
   function switchMode(newMode: Mode) {
@@ -572,7 +618,10 @@ export default function Create() {
                   <div className="grid gap-3 pt-1 border-t border-yellow-sun/15">
                     <DownloadPanel name={draft.name ? draft.name.replace(/\s+/g, "-") : "goa-card"} />
                     <div className="pt-1 flex justify-center">
-                      <ShareButtons id={draft.id} />
+                     <ShareButtons
+  id={draft.id}
+  onPrepareShare={prepareShare}
+/>
                     </div>
                   </div>
                 </div>

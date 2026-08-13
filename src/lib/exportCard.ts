@@ -97,3 +97,23 @@ export async function getNodeFile(
 }
 
 
+export async function getNodeBlob(
+  el: HTMLElement,
+): Promise<Blob | null> {
+  const canvas = await html2canvas(el, {
+    backgroundColor: null,
+    scale: 3,
+    useCORS: true,
+    logging: false,
+  });
+
+  return new Promise((resolve) => {
+    canvas.toBlob(
+      (blob) => {
+        resolve(blob);
+      },
+      "image/png",
+      1.0,
+    );
+  });
+}
