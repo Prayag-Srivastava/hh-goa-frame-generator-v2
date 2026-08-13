@@ -10,11 +10,14 @@ export default function ShareButtons({
   id,
   onPrepareShare,
 }: ShareButtonsProps) {
-  const tweetText = `Just claimed my official 1-of-1 Hacker House Goa 2026 builder identity pass! 🌴💳
+  const tweetText = `Every hacker house needs a passport. So I built one for HH Goa 2026 🏖️
 
-Shipping live code on the Goa coast. Get framed for the beach residency! 🌊✨
+Upload → Generate → Flex. That's the whole flow.
 
-#FrameInGoa #HackerHouseGoa #HHGoa2026`;
+See yourself in Goa before you're even there 👇
+https://hh-goa-frame-generator-v2-omega.vercel.app/
+
+#FrameInGoa`;
 
   const handleXShare = async () => {
     try {
@@ -26,15 +29,14 @@ Shipping live code on the Goa coast. Get framed for the beach residency! 🌊✨
         id: "x-share",
       });
 
-      const tweetUrl =
-        `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-          tweetText,
-        )}&url=${encodeURIComponent(imageUrl)}`;
+      const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+        tweetText
+      )}`;
 
       window.open(
         tweetUrl,
         "_blank",
-        "noopener,noreferrer",
+        "noopener,noreferrer"
       );
     } catch (error) {
       console.error("X share failed:", error);
