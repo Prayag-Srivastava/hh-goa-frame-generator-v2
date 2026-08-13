@@ -42,3 +42,28 @@ export async function exportNode(
   a.download = `${name}.${ext}`;
   a.click();
 }
+
+export async function copyNodeToClipboard(el: HTMLElement): Promise<boolean> {
+  const canvas = await html2canvas(el, {
+    backgroundColor: null,
+    scale: 2,
+    useCORS: true,
+    logging: false,
+  });
+
+  return new Promise((resolve) => {
+    canvas.toBlob(async (blob) => {
+      if (!blob) return resolve(false);
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({ [blob.type]: blob }),
+        ]);
+        resolve(true);
+      } catch (err) {
+        console.error("Clipboard write error", err);
+        resolve(false);
+      }
+    }, "image/png");
+  });
+}
+

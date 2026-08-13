@@ -312,28 +312,33 @@ export default function IDLayout({
           ========================================= */}
 
       <div
-        className="absolute z-10 overflow-hidden select-none cursor-move"
+        className="group absolute z-10 overflow-hidden select-none cursor-move"
         onPointerDown={handlePhotoPointerDown}
         style={{
           ...box(t.photo, `${photoRadius}px`),
         }}
       >
         {card.photo ? (
-          <img
-            src={card.photo}
-            alt="User photo"
-            draggable={false}
-            className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
-            style={{
-              filter: filterCss(card.filter),
-              objectPosition: `${50 + (card.photoX || 0)}% ${50 + (card.photoY || 0)}%`,
-              transformOrigin: "center center",
-              transform: `
-                scale(${card.photoZoom || 1})
-                rotate(${card.photoRotate || 0}deg)
-              `,
-            }}
-          />
+          <>
+            <img
+              src={card.photo}
+              alt="User photo"
+              draggable={false}
+              className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
+              style={{
+                filter: filterCss(card.filter),
+                objectPosition: `${50 + (card.photoX || 0)}% ${50 + (card.photoY || 0)}%`,
+                transformOrigin: "center center",
+                transform: `
+                  scale(${card.photoZoom || 1})
+                  rotate(${card.photoRotate || 0}deg)
+                `,
+              }}
+            />
+            <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition bg-black/40 flex items-center justify-center text-yellow-sun text-[9px] font-black tracking-widest uppercase gap-1 backdrop-blur-[1px]">
+              <span>🖐️</span> DRAG TO POSITION
+            </div>
+          </>
         ) : (
           <div className="grid h-full w-full place-items-center bg-transparent text-5xl opacity-80">
             👤
@@ -391,27 +396,16 @@ export default function IDLayout({
               style={{
                 display: "block",
                 width: "100%",
-
-                fontSize:
-                  `${labelFontSize}px`,
-
-                lineHeight: "1",
-
-                letterSpacing:
-                  landscape
-                    ? "0.20em"
-                    : "0.18em",
-
-                fontWeight: 900,
-
-                opacity: 0.6,
-
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: `${labelFontSize}px`,
+                lineHeight: "1.1",
+                letterSpacing: landscape ? "0.22em" : "0.20em",
+                fontWeight: 800,
+                color: dark ? "#0a1810" : "#F5D547",
+                opacity: 0.75,
                 textTransform: "uppercase",
-
                 whiteSpace: "nowrap",
-
                 overflow: "hidden",
-
                 textOverflow: "ellipsis",
               }}
             >
@@ -424,25 +418,19 @@ export default function IDLayout({
               style={{
                 display: "block",
                 width: "100%",
-
-                fontSize:
-                  `${valueFontSize}px`,
-
-                lineHeight: "1",
-
-                fontWeight: 900,
-
-                letterSpacing: "-0.03em",
-
+                fontFamily: "'Space Grotesk', 'Outfit', sans-serif",
+                fontSize: values[i] && values[i].length > 16 
+                  ? `${valueFontSize * 0.85}px` 
+                  : `${valueFontSize}px`,
+                lineHeight: "1.1",
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
                 whiteSpace: "nowrap",
-
                 overflow: "hidden",
-
                 textOverflow: "ellipsis",
-
                 textShadow: dark
-                  ? "0 1px 0 rgba(255,255,255,.22)"
-                  : "0 1px 8px rgba(0,0,0,.65)",
+                  ? "0 1px 2px rgba(255,255,255,.3)"
+                  : "0 2px 10px rgba(0,0,0,.75)",
               }}
             >
               {values[i] || "—"}

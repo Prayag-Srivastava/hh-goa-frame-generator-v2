@@ -40,8 +40,12 @@ body {
 }
 
 .font-display {
-  font-family: 'Outfit', sans-serif !important;
+  font-family: 'Syne', 'Outfit', sans-serif !important;
   letter-spacing: -0.02em;
+}
+
+.font-syne {
+  font-family: 'Syne', sans-serif !important;
 }
 
 .font-goa {
@@ -52,8 +56,46 @@ body {
   font-family: 'Caveat', cursive !important;
 }
 
+.font-marker {
+  font-family: 'Permanent Marker', cursive !important;
+}
+
+.font-bebas {
+  font-family: 'Bebas Neue', sans-serif !important;
+  letter-spacing: 0.05em;
+}
+
+.font-fredoka {
+  font-family: 'Fredoka', sans-serif !important;
+}
+
 .font-mono {
   font-family: 'Space Grotesk', monospace !important;
+}
+
+.font-code {
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Typography Aesthetics & Text Effects */
+.text-glow-yellow {
+  text-shadow: 0 0 12px rgba(245, 213, 71, 0.5), 0 0 24px rgba(245, 213, 71, 0.2);
+}
+
+.text-glow-pink {
+  text-shadow: 0 0 12px rgba(255, 61, 139, 0.5), 0 0 24px rgba(255, 61, 139, 0.2);
+}
+
+.gradient-gold-text {
+  background: linear-gradient(135deg, #FFF099 0%, #F5D547 50%, #E5A820 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-pink-text {
+  background: linear-gradient(135deg, #FF94C2 0%, #FF3D8B 60%, #E60067 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Goan Glassmorphism */
@@ -92,4 +134,50 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #FF3D8B;
+}
+
+/* Studio Custom Range Sliders */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(10, 24, 16, 0.8);
+  height: 6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(245, 213, 71, 0.3);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F5D547, #FF3D8B);
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(245, 213, 71, 0.6);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  box-shadow: 0 0 14px rgba(255, 61, 139, 0.8);
+}
+
+/* Studio Glow & Spotlight Effects */
+.studio-spotlight {
+  background: radial-gradient(circle at 50% 40%, rgba(245, 213, 71, 0.12) 0%, rgba(255, 61, 139, 0.08) 45%, transparent 70%);
+}
+
+.card-stage-glow {
+  box-shadow: 0 25px 80px -15px rgba(0, 0, 0, 0.9), 0 0 45px rgba(245, 213, 71, 0.15);
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-soft {
+  animation: floatSoft 4s ease-in-out infinite;
 }

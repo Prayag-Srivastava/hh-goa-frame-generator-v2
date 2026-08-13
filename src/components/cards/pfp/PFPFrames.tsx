@@ -132,7 +132,7 @@ export default function PFPFrame({
           ===================================================== */}
 
       <div
-        className="absolute z-20 overflow-hidden rounded-full select-none cursor-move"
+        className="group absolute z-20 overflow-hidden rounded-full select-none cursor-move"
         onPointerDown={handlePhotoPointerDown}
         style={{
           left: `${t.photo.x}%`,
@@ -142,21 +142,26 @@ export default function PFPFrame({
         }}
       >
         {card.photo ? (
-          <img
-            src={card.photo}
-            alt=""
-            draggable={false}
-            className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
-            style={{
-              filter: filterCss(card.filter),
-              objectPosition: `${50 + (card.photoX || 0)}% ${50 + (card.photoY || 0)}%`,
-              transform: `
-                scale(${card.photoZoom || 1})
-                rotate(${card.photoRotate || 0}deg)
-              `,
-              transformOrigin: "center center",
-            }}
-          />
+          <>
+            <img
+              src={card.photo}
+              alt=""
+              draggable={false}
+              className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
+              style={{
+                filter: filterCss(card.filter),
+                objectPosition: `${50 + (card.photoX || 0)}% ${50 + (card.photoY || 0)}%`,
+                transform: `
+                  scale(${card.photoZoom || 1})
+                  rotate(${card.photoRotate || 0}deg)
+                `,
+                transformOrigin: "center center",
+              }}
+            />
+            <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition bg-black/40 flex items-center justify-center text-yellow-sun text-[10px] font-black tracking-widest uppercase gap-1 backdrop-blur-[1px] rounded-full">
+              <span>🖐️</span> DRAG PHOTO
+            </div>
+          </>
         ) : (
           <div className="grid h-full w-full place-items-center bg-black/20 text-6xl">
             👤
@@ -198,19 +203,19 @@ export default function PFPFrame({
           RARITY
           ===================================================== */}
 
-      <div className="pointer-events-none absolute left-[4%] top-[4%] z-40 flex items-center gap-1 rounded-full border border-yellow-sun/40 bg-black/60 px-3.5 py-1.5 text-[11px] font-black tracking-widest text-yellow-sun backdrop-blur-md shadow-lg">
-        <span>✦</span>
-        <span>{card.rarity || "COMMON"}</span>
+      <div className="pointer-events-none absolute left-[4%] top-[4%] z-40 flex items-center gap-1.5 rounded-full border border-yellow-sun/40 bg-black/75 px-3.5 py-1 text-xs font-bold tracking-widest text-yellow-sun backdrop-blur-md shadow-xl font-mono">
+        <span className="text-pink-hot">✦</span>
+        <span className="gradient-gold-text font-black">{card.rarity || "COMMON"}</span>
       </div>
 
       {/* =====================================================
           TEMPLATE LABEL
           ===================================================== */}
 
-      <div className="pointer-events-none absolute bottom-[3%] left-1/2 z-40 -translate-x-1/2 flex items-center gap-2 rounded-full border border-pink-hot/40 bg-black/80 px-6 py-2 text-xs font-black tracking-[0.2em] text-cream shadow-2xl backdrop-blur-md">
-        <span className="text-pink-hot">🌴</span>
-        <span>{t.label}</span>
-        <span className="text-yellow-sun">🌊</span>
+      <div className="pointer-events-none absolute bottom-[3%] left-1/2 z-40 -translate-x-1/2 flex items-center gap-2 rounded-full border border-yellow-sun/30 bg-black/85 px-5 py-1.5 text-xs font-black tracking-[0.25em] text-cream shadow-2xl backdrop-blur-md font-syne">
+        <span className="text-pink-hot text-xs">🌴</span>
+        <span className="text-yellow-sun font-extrabold uppercase">{t.label}</span>
+        <span className="text-pink-hot text-xs">🌊</span>
       </div>
 
       {/* =====================================================
