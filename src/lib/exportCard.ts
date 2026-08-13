@@ -67,3 +67,33 @@ export async function copyNodeToClipboard(el: HTMLElement): Promise<boolean> {
   });
 }
 
+export async function getNodeDataUrl(el: HTMLElement): Promise<string> {
+  const canvas = await html2canvas(el, {
+    backgroundColor: null,
+    scale: 2,
+    useCORS: true,
+    logging: false,
+  });
+  return canvas.toDataURL("image/png");
+}
+
+export async function getNodeFile(
+  el: HTMLElement,
+  filename = "goa-frame.png"
+): Promise<File | null> {
+  const canvas = await html2canvas(el, {
+    backgroundColor: null,
+    scale: 2,
+    useCORS: true,
+    logging: false,
+  });
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => {
+      if (!blob) return resolve(null);
+      const file = new File([blob], filename, { type: "image/png" });
+      resolve(file);
+    }, "image/png");
+  });
+}
+
+
