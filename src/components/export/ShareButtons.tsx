@@ -1,5 +1,6 @@
 import toast from "react-hot-toast";
 import { Share2, MessageCircle, Link as LinkIcon } from "lucide-react";
+import { getNodeFile, copyNodeToClipboard } from "../../lib/exportCard";
 
 interface ShareButtonsProps {
   id: string;
@@ -21,11 +22,20 @@ https://hh-goa-frame-generator-v2-omega.vercel.app/
 
   const handleXShare = async () => {
     try {
-      toast.loading("Preparing your card...", { id: "x-share" });
+      toast.loading("Preparing your card graphic...", { id: "x-share" });
 
-      const imageUrl = await onPrepareShare();
+      const element =
+        document.getElementById("shareable-card") ||
+        document.getElementById("pfp-template-card") ||
+        document.getElementById("id-template-card") ||
+        document.getElementById("goa-export-card");
 
-      toast.success("Card ready! Opening X...", {
+      // Copy image to clipboard so user can press Ctrl+V to attach if desired
+      if (element) {
+        await copyNodeToClipboard(element);
+      }
+
+      toast.success("Card ready! Opening Twitter/X composer...", {
         id: "x-share",
       });
 
@@ -33,11 +43,7 @@ https://hh-goa-frame-generator-v2-omega.vercel.app/
         tweetText
       )}`;
 
-      window.open(
-        tweetUrl,
-        "_blank",
-        "noopener,noreferrer"
-      );
+      window.open(tweetUrl, "_blank", "noopener,noreferrer");
     } catch (error) {
       console.error("X share failed:", error);
 
