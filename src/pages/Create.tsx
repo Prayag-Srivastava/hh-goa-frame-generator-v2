@@ -39,6 +39,8 @@ import type { Mode } from "../types";
 const templateThumb = (id: string) =>
   (
     ({
+      
+      "card-Sunset": "/templates/chatgpt.png",
       "card-glow": "/templates/card-glow.png",
       "card-clean": "/templates/card-clean.png",
       "card-paper": "/templates/card-paper.png",
@@ -48,6 +50,7 @@ const templateThumb = (id: string) =>
       "pfp-neon": "/templates/pfp-neon.png",
       "pfp-village": "/templates/pfp-village.png",
       "pfp-jungle": "/templates/pfp-jungle.png",
+      "pfp-natural": "/templates/pfpNatural2.png",
     }) as Record<string, string>
   )[id];
 
@@ -102,7 +105,7 @@ export default function Create() {
   const isId = mode === "id";
 
   useEffect(() => {
-    setDraft({ mode, variant: isId ? "card-glow" : "pfp-classic" });
+    setDraft({ mode, variant: isId ? "card-Sunset" : "pfp-natural" });
     getGoaWeather().then((weather) => setDraft({ weather }));
   }, [mode]);
 

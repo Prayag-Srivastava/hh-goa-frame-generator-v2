@@ -1,4 +1,5 @@
 export const pfpFrames = [
+  ["pfp-natural", "NATURAL COAST"],
   ["pfp-classic", "CLASSIC COAST"],
   ["pfp-neon", "NEON BEACH"],
   ["pfp-village", "VILLAGE SUNSET"],
@@ -6,6 +7,7 @@ export const pfpFrames = [
 ].map(([id, name]) => ({ id, name }));
 
 export const idLayouts = [
+  ["card-Sunset", "SUNSET BUILDER"],
   ["card-glow", "GLOW BUILDER"],
   ["card-clean", "SUNSET BUILDER"],
   ["card-paper", "PAPER BEACH"],

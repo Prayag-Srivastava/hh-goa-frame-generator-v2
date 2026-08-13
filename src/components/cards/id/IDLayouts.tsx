@@ -29,8 +29,8 @@ type Template = {
 };
 
 const templates: Record<string, Template> = {
-  "card-glow": {
-    src: "/templates/card-glow.png",
+  "card-Sunset": {
+    src: "/templates/chatgpt.png",
     ratio: "610/907",
     baseWidth: 610,        // ← was implicitly 477, now correct
     photo: { x: 8.1, y: 29.1, w: 38.5, h: 31.1 },
@@ -97,6 +97,23 @@ const templates: Record<string, Template> = {
     labelFontSize: 8,
     valueFontSize: 13,
   },
+  "card-glow":{
+    src: "/templates/card-glow.png",
+    ratio: "610/907",
+    baseWidth: 610,        // ← was implicitly 477, now correct
+    photo: { x: 8.1, y: 29.1, w: 38.5, h: 31.1 },
+    fields: [
+      { x: 51.8, y: 29.5, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 37.4, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 45, w: 40.7, h: 7.3 },
+      { x: 51.8, y: 53, w: 40.7, h: 7.3 },
+    ],
+    qr: { x: 41.8, y: 81.7, w: 16.4, h: 10.7 },
+    text: "dark",
+    qrPad: 4,
+    labelFontSize: 12,
+    valueFontSize: 18,
+  },
   "card-landscape": {
     src: "/templates/card-landscape.png",
     ratio: "1317/711",
@@ -114,6 +131,7 @@ const templates: Record<string, Template> = {
     labelFontSize: 8,
     valueFontSize: 13,
   },
+
 };
 const labels = ["NAME", "TEAM", "ROLE", "GITHUB"];
 
@@ -129,7 +147,7 @@ export default function IDLayout({
   onPhotoChange?: (changes: Partial<CardData>) => void;
 }) {
   const t =
-    templates[card.variant] || templates["card-glow"];
+    templates[card.variant] || templates["card-Sunset"];
 
   const cardRef = useRef<HTMLDivElement>(null);
 

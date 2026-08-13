@@ -18,6 +18,18 @@ type Template = {
 };
 
 const templates: Record<string, Template> = {
+  "pfp-natural":{
+    src: "/templates/pfpNatural2.png",
+    ratio: "620/666",
+    photo: {
+      x: 13.3 ,
+      y: 13.9,
+      w: 74.,
+      h: 56.7,
+    },
+    label: "NATURAL COAST",
+    glow: "",
+  },
   "pfp-classic": {
     src: "/templates/pfp-classic.png",
     ratio: "620/666",
@@ -211,12 +223,19 @@ export default function PFPFrame({
       {/* =====================================================
           TEMPLATE LABEL
           ===================================================== */}
-
+  {t.label !== "NATURAL COAST" && (
       <div className="pointer-events-none absolute bottom-[3%] left-1/2 z-40 -translate-x-1/2 flex items-center gap-2 rounded-full border border-yellow-sun/30 bg-black/85 px-5 py-1.5 text-xs font-black tracking-[0.25em] text-cream shadow-2xl backdrop-blur-md font-syne">
-        <span className="text-pink-hot text-xs">🌴</span>
-        <span className="text-yellow-sun font-extrabold uppercase">{t.label}</span>
-        <span className="text-pink-hot text-xs">🌊</span>
+        
+          <>
+            <span className="text-pink-hot text-xs">🌴</span>
+            <span className="text-yellow-sun font-extrabold uppercase">{t.label}</span>
+            <span className="text-pink-hot text-xs">🌊</span>
+          </>
+          
       </div>
+        
+  )
+}
 
       {/* =====================================================
           STICKERS
